@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#060818">
+  <title>MASDIU ARCADE LAUNCHER</title>
+  <link rel="icon" type="image/png" href="icono.png">
+  <link rel="apple-touch-icon" href="icono.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Fondo Three.js -->
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <!-- ============ CONSOLA ============ -->
+  <div id="console">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">M</span>
+        <div>
+          <h1>MASDIU <span>ARCADE</span></h1>
+          <p>LAUNCHER</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <span id="clock" class="clock">--:--</span>
+        <button id="btn-sound" class="chip" type="button" aria-pressed="true">🔊 Sonido</button>
+        <button id="btn-refresh" class="chip" type="button">🔄 Actualizar</button>
+        <button id="btn-fullscreen" class="chip" type="button">⛶ Pantalla completa</button>
+        <button id="btn-camera" class="chip chip-primary" type="button" aria-pressed="false">✋ Activar mano</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <section class="hero" aria-live="polite">
+        <span id="hero-badge" class="badge">Cargando</span>
+        <h2 id="hero-title">Buscando tus juegos…</h2>
+        <p id="hero-desc">Conectando con GitHub.</p>
+        <button id="btn-play" class="play" type="button" disabled>▶ JUGAR</button>
+      </section>
+
+      <section class="carousel" aria-label="Biblioteca de juegos">
+        <button id="btn-prev" class="arrow arrow-left" type="button" aria-label="Juego anterior">‹</button>
+        <div id="viewport" class="viewport">
+          <div id="track" class="track" role="list"></div>
+        </div>
+        <button id="btn-next" class="arrow arrow-right" type="button" aria-label="Juego siguiente">›</button>
+      </section>
+
+      <div class="counter">
+        <span id="counter">0 / 0</span>
+        <span id="status" class="status" role="status"></span>
+      </div>
+    </main>
+
+    <footer class="hints">
+      <span><kbd>←</kbd><kbd>→</kbd> Moverse</span>
+      <span><kbd>Enter</kbd> Jugar</span>
+      <span>🖱️ Clic o rueda</span>
+      <span>✋ Desliza la palma abierta</span>
+      <span>🖐️ Mantén quieta 1.2 s para jugar</span>
+    </footer>
+  </div>
+
+  <!-- ============ CONTROL POR MANO ============ -->
+  <aside id="cam-panel" class="cam-panel" hidden>
+    <div class="cam-view">
+      <video id="cam" playsinline muted></video>
+      <canvas id="cam-overlay" width="320" height="240"></canvas>
+    </div>
+    <p id="cam-status">Cámara apagada</p>
+  </aside>
+
+  <div id="hand-cursor" class="hand-cursor" hidden aria-hidden="true">
+    <svg viewBox="0 0 64 64">
+      <circle class="ring-bg" cx="32" cy="32" r="27"></circle>
+      <circle id="ring" class="ring" cx="32" cy="32" r="27"></circle>
+    </svg>
+    <span>✋</span>
+  </div>
+
+  <!-- ============ VISOR DE JUEGO ============ -->
+  <div id="player" class="player" hidden>
+    <button id="btn-back" class="back" type="button">🏠 VOLVER A LA CONSOLA</button>
+    <div id="loader" class="loader">
+      <div class="spinner"></div>
+      <p id="loader-text">Iniciando…</p>
+    </div>
+    <iframe id="game-frame"
+            title="Juego"
+            allow="camera; microphone; fullscreen; autoplay"
+            allowfullscreen></iframe>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
